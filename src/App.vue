@@ -2,14 +2,35 @@
   <h1 class="game-title">Guessing Number Game</h1>
   <p class="instructions">Guess a number between 1 and 100</p>
   <div class="input-row">
-    <input placeholder="Input your guess" type="text"/>
-    <button>🧐Guess</button>
+    <input placeholder="Input your guess" type="text" v-model="guess"/>
+    <button @click="guessNumber">🧐Guess</button>
     
   </div>
-  <p class="guess-hint">Less than 100</p>
+  <p class="guess-hint">{{guessHint}}</p>
 </template>
 
-<script setup></script>
+<script setup>
+import { ref } from 'vue';
+
+  const number = 1 + Math.round(Math.random() * 100);
+  const guess = ref("")
+  const guessHint = ref("")
+  function guessNumber() {
+    const convertedGuess = parseInt(guess.value)
+    if(convertedGuess === number) {
+      guessHint.value = `Congrats! The number was ${number}`
+    }
+    else if(number > convertedGuess) {
+      guessHint.value = `The number is greater than your guess: ${convertedGuess} `
+    }
+    else {
+      guessHint.value = `The number is less than your guess: ${convertedGuess}`
+    }
+
+    guess.value = ""
+    
+  }
+</script>
 
 <style scoped>
   p{
